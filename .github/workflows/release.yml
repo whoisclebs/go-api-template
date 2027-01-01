@@ -12,8 +12,8 @@ concurrency:
 jobs:
   release:
     name: Release Please
-    # A template has nothing to release. The projects created from it do.
-    if: ${{ !github.event.repository.is_template }}
+    # scripts/github-settings.sh sets this variable, with the permission that the job needs.
+    if: vars.RELEASES == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

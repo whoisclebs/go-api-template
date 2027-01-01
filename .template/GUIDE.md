@@ -25,7 +25,7 @@ After step 3, `main` only changes through pull requests.
 | [CI](../.github/workflows/ci.yml) | Pull request and `main` | Format, lint, build and tests. One `CI` check sums up the jobs, so the ruleset survives changes in the matrix. |
 | [Pull request](../.github/workflows/pull-request.yml) | Pull request | Checks the title, local links in Markdown and the syntax of the workflows. |
 | [Community](../.github/workflows/community.yml) | Pull request and Mondays | Labels by changed files, welcomes first contributions and lists inactive work in a report. It never closes an issue. |
-| [Release](../.github/workflows/release.yml) | `main` | [Release Please](https://github.com/googleapis/release-please) keeps a release pull request with the version and the changelog. Merging it publishes. |
+| [Release](../.github/workflows/release.yml) | `main` | [Release Please](https://github.com/googleapis/release-please) keeps a release pull request with the version and the changelog. Merging it publishes. It starts after step 3. |
 | [Dependabot](../.github/dependabot.yml) | Weekly | Groups minor and patch updates in one pull request per ecosystem. |
 
 Actions are pinned by commit. Tokens are read-only, except in the jobs that need to write.

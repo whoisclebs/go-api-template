@@ -25,6 +25,10 @@ try 'secret scanning with push protection' gh repo edit "$repo" --enable-secret-
 try 'CodeQL' gh api -X PATCH "repos/$repo/code-scanning/default-setup" -f state=configured
 try 'Release Please can open pull requests' gh api -X PUT "repos/$repo/actions/permissions/workflow" \
   -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
+# A template has nothing to release. The projects created from it do.
+if [ "$(gh repo view --json isTemplate --jq .isTemplate)" = false ]; then
+  try 'releases from main' gh variable set RELEASES -R "$repo" --body true
+fi
 try 'label: good first issue' gh label create 'good first issue' -R "$repo" --force --color 7057ff --description 'Small task with a starting point'
 try 'label: help wanted' gh label create 'help wanted' -R "$repo" --force --color 008672 --description 'Open to anyone'
 try 'label: claimed' gh label create claimed -R "$repo" --force --color fbca04 --description 'Someone is working on it'
